@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Gallery – St. John's School, Nainital</title>
+  <meta name="description" content="View photos of St. John's School Nainital – campus, sports, events, classrooms and student life."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* Gallery specific */
+    .gallery-tabs {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-bottom: 40px;
+    }
+    .gallery-tab {
+      font-size: 0.82rem; font-weight: 700;
+      padding: 8px 20px; border-radius: 50px;
+      border: 2px solid var(--gray-200);
+      color: var(--gray-500); background: var(--white);
+      cursor: default; letter-spacing: 0.04em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .gallery-tab.active, .gallery-tab:hover {
+      border-color: var(--navy); background: var(--navy); color: var(--white);
+    }
+    .gallery-section-label {
+      font-family: var(--font-serif);
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--navy); margin: 48px 0 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .gallery-section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--gray-200);
+    }
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 200px;
+      gap: 16px;
+    }
+    .gallery-mosaic .gi-wide  { grid-column: span 2; }
+    .gallery-mosaic .gi-tall  { grid-row: span 2; }
+    .gallery-thumb {
+      border-radius: 12px; overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: var(--shadow);
+    }
+    .gallery-thumb:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); }
+    .gallery-thumb-inner {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px; text-align: center; padding: 20px;
+    }
+    .gallery-thumb-inner .gi-emoji { font-size: 2.8rem; }
+    .gallery-thumb-inner .gi-label {
+      font-size: 0.82rem; font-weight: 700;
+      color: rgba(255,255,255,0.85); letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .gallery-thumb-inner .gi-sub {
+      font-size: 0.75rem; color: rgba(255,255,255,0.55);
+    }
+    /* Different gradient colors for variety */
+    .gt-blue   { background: linear-gradient(135deg, #0d2240, #1a3a6b); }
+    .gt-gold   { background: linear-gradient(135deg, #7a4d10, #c9922a); }
+    .gt-green  { background: linear-gradient(135deg, #064e3b, #10b981); }
+    .gt-purple { background: linear-gradient(135deg, #3b0764, #8b5cf6); }
+    .gt-red    { background: linear-gradient(135deg, #7f1d1d, #ef4444); }
+    .gt-teal   { background: linear-gradient(135deg, #164e63, #06b6d4); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>📍 Near High Court, Mallital, Nainital, Uttarakhand – 263001</span>
+      <span>✉️ stjohnsntl@gmail.com &nbsp;|&nbsp; 🌐 stjohnsntl.org</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="only logo.png.png" alt="St. John's School Logo" class="logo-img"/>
+        <div class="logo-text">
+          <span class="school-name">St. John's School</span>
+          <span class="school-sub">Nainital, Uttarakhand</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="dayschool.html" class="nav-link">Day School</a>
+        <a href="hostel.html" class="nav-link">Hostel & Boarding</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Gallery</span>
+      </div>
+      <h1>Our <span>Image Gallery</span></h1>
+      <p>A peek into the vibrant life, campus and activities at St. John's School, Nainital.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Campus -->
+      <p class="gallery-section-label">🏫 Campus & Classrooms</p>
+      <div class="gallery-mosaic">
+        <div class="gallery-thumb gt-blue gi-wide">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏫</span>
+            <p class="gi-label">School Building</p>
+            <p class="gi-sub">Main campus — Mallital, Nainital</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-teal">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🌲</span>
+            <p class="gi-label">Campus Grounds</p>
+            <p class="gi-sub">Tree-covered surroundings</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-blue">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">📖</span>
+            <p class="gi-label">Library</p>
+            <p class="gi-sub">A love of reading</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-gold">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">💻</span>
+            <p class="gi-label">Computer Lab</p>
+            <p class="gi-sub">Digital learning</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-blue">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏫</span>
+            <p class="gi-label">Classrooms</p>
+            <p class="gi-sub">Small, intimate class sizes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sports -->
+      <p class="gallery-section-label">⚽ Sports & Physical Education</p>
+      <div class="gallery-mosaic">
+        <div class="gallery-thumb gt-green">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">⚽</span>
+            <p class="gi-label">Football Field</p>
+            <p class="gi-sub">Outdoor sports arena</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-red gi-wide">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏏</span>
+            <p class="gi-label">Cricket Ground</p>
+            <p class="gi-sub">Students compete and excel</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-purple gi-wide">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏀</span>
+            <p class="gi-label">Basketball Court</p>
+            <p class="gi-sub">Team building in action</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-teal">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏆</span>
+            <p class="gi-label">Sports Day</p>
+            <p class="gi-sub">Annual championships</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events & Culture -->
+      <p class="gallery-section-label">🎭 Events & Cultural Activities</p>
+      <div class="gallery-mosaic">
+        <div class="gallery-thumb gt-purple">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎭</span>
+            <p class="gi-label">Drama</p>
+            <p class="gi-sub">Building stage confidence</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-gold">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎵</span>
+            <p class="gi-label">Music & Choir</p>
+            <p class="gi-sub">Performing arts</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-red gi-wide">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎊</span>
+            <p class="gi-label">Annual Day Celebration</p>
+            <p class="gi-sub">Our biggest event of the year</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-blue">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎨</span>
+            <p class="gi-label">Art Exhibition</p>
+            <p class="gi-sub">Student creativity on display</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-green">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎪</span>
+            <p class="gi-label">School Fete</p>
+            <p class="gi-sub">Fun & community celebration</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boarding Life -->
+      <p class="gallery-section-label">🛏️ Boarding & Hostel Life</p>
+      <div class="gallery-mosaic">
+        <div class="gallery-thumb gt-blue gi-wide">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🏠</span>
+            <p class="gi-label">Dormitories</p>
+            <p class="gi-sub">Clean, spacious and comfortable</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-gold">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🍽️</span>
+            <p class="gi-label">School Kitchen</p>
+            <p class="gi-sub">Nutritious daily meals</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-teal">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🌄</span>
+            <p class="gi-label">Nature Walks</p>
+            <p class="gi-sub">Treks around Nainital</p>
+          </div>
+        </div>
+        <div class="gallery-thumb gt-purple">
+          <div class="gallery-thumb-inner">
+            <span class="gi-emoji">🎂</span>
+            <p class="gi-label">Birthday Celebrations</p>
+            <p class="gi-sub">Every child feels special</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-col">
+        <img src="only logo.png.png" alt="St. John's School Logo" class="footer-logo"/>
+        <p>St. John's School, Nainital — nurturing excellence, values and lifelong learning since 1982.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="dayschool.html">Day School</a>
+        <a href="hostel.html">Hostel & Boarding</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Near High Court, Mallital<br/>Nainital, Uttarakhand – 263001</p>
+        <p>Principal: <a href="tel:8126562778">8126562778</a></p>
+        <p>Office: <a href="tel:8218336268">8218336268</a></p>
+        <p><a href="mailto:stjohnsntl@gmail.com">stjohnsntl@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 St. John's School, Nainital. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
